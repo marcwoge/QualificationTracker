@@ -1,15 +1,16 @@
 # MantisBT test image for trying out the QualificationTracker plugin.
 # PHP 8.4 (security support until 2028-12-31); 8.2 reaches EOL on 2026-12-31.
-FROM php:8.4.27-apache
+FROM php:8.4.29-apache
 
-# Keep at 2.28.4 or newer: 2.28.4 fixes CVE-2026-47156 (CVSS 9.3), a SOAP API
+# Keep at 2.29.0 or newer: 2.29.0 fixes CVE-2026-47156 (CVSS 9.3), a SOAP API
 # authentication bypass allowing privilege escalation to administrator, present
-# in 2.28.3 and earlier. Only the SOAP API is affected (REST API and web UI are
-# not), so the plugin's own REST endpoints are unaffected either way.
-ENV MANTIS_VERSION=2.28.4
+# in 2.28.4 and earlier (the first fix in 2.28.3 was incomplete). Only the SOAP
+# API is affected (REST API and web UI are not), so the plugin's own REST
+# endpoints are unaffected either way.
+ENV MANTIS_VERSION=2.29.0
 # SHA-256 of mantisbt-${MANTIS_VERSION}.tar.gz, taken from the official
-# mantisbt-2.28.4.tar.gz.digests file on SourceForge. Update together with MANTIS_VERSION.
-ENV MANTIS_SHA256=a400bd2957154baad3412130031e893d5c18cf1ed1cfb38b77ee64afd1ed2a33
+# mantisbt-2.29.0.tar.gz.digests file on SourceForge. Update together with MANTIS_VERSION.
+ENV MANTIS_SHA256=bf878d36e241e46084e524a3364647471a8446780aff6d77447e4c5475ed2c9d
 
 # PHP extensions required by MantisBT (mysqli, gd, mbstring, zip).
 RUN apt-get update \
