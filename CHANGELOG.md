@@ -14,6 +14,10 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
   und Administratorhandbuch nennen die getesteten Versionen.
 
 ### Sicherheit
+- **Docker-Testumgebung auf MantisBT 2.29.0 und PHP 8.4.29 angehoben:** Der
+  ursprüngliche Fix für CVE-2026-47156 war unvollständig (Advisory-Nachtrag vom
+  22.11.2026), auch MantisBT 2.28.4 ist noch betroffen. `SECURITY.md` empfiehlt
+  deshalb jetzt MantisBT 2.29.0 oder neuer.
 - **Docker-Testumgebung auf MantisBT 2.28.4 angehoben (CVE-2026-47156):** Das
   Test-Image (`docker/Dockerfile`) bezog bisher MantisBT 2.28.3, das für
   **CVE-2026-47156** (CVSS 9.3) anfällig ist – ein Authentifizierungs-Bypass in
